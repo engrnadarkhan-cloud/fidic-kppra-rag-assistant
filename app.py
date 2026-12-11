@@ -10,6 +10,10 @@ st.set_page_config(
     layout="wide",
 )
 
+# Initialize permanent memory for the text box so it never resets on button clicks
+if "user_query_input" not in st.session_state:
+    st.session_state["user_query_input"] = ""
+
 
 @st.cache_resource(show_spinner="Loading FIDIC (1992) & KPPRA (2014) Hybrid Index...")
 def load_retriever() -> HybridRetriever:
@@ -55,12 +59,12 @@ with st.sidebar:
     st.divider()
     st.subheader("🧪 Quick Test Scenarios")
     if st.button("FIDIC: Late Claim Notice (45 Days)"):
-        st.session_state["prefill_query"] = (
+        st.session_state["user_query_input"] = (
             "The contractor submitted a notice for an additional financial claim 45 days after "
             "the event occurred on site. What does FIDIC 1992 say and how should the Engineer respond?"
         )
     if st.button("KPPRA: Abnormally Low Bid"):
-        st.session_state["prefill_query"] = (
+        st.session_state["user_query_input"] = (
             "The lowest evaluated bidder quoted 28% below our estimated BOQ cost. "
             "What is the procedure under KPPRA Rules 2014 before awarding the contract?"
         )
@@ -86,10 +90,9 @@ except FileNotFoundError as e:
     st.info("Ensure `faiss_index.bin` and `chunks_store.pkl` are inside the `data/` folder.")
     st.stop()
 
-default_text = st.session_state.pop("prefill_query", "")
 user_query = st.text_area(
     "Describe your site issue or procurement question in plain language:",
-    value=default_text,
+    key="user_query_input",
     height=110,
     placeholder="e.g., Contractor is delaying work due to heavy rains and asking for Extension of Time...",
 )
