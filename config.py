@@ -13,7 +13,7 @@ CHUNKS_STORE_PATH = DATA_DIR / "chunks_store.pkl"
 # ==============================================================================
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 FAST_ROUTER_MODEL = "llama-3.1-8b-instant"      # Fast query routing & relevance grading
-GENERATOR_MODEL = "llama-3.3-70b-versatile"    # High-precision grounded synthesis
+GENERATOR_MODEL = "openai/gpt-oss-120b"    # High-precision grounded synthesis
 
 TOP_K_PER_METHOD = 10
 TOP_K_FUSED = 8
